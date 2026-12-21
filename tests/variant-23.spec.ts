@@ -53,7 +53,7 @@ async function prepareDiscountedCart(page: Page) {
 }
 
 async function orderIds(page: Page, expectedCount?: number): Promise<string[]> {
-  await page.getByRole('link', { name: 'Мои заказы' }).click();
+  await page.goto('/orders');
   await expect(page.getByRole('heading', { name: 'Мои заказы' })).toBeVisible();
   const orderCards = page.locator('main a').filter({ hasText: 'ЗАКАЗ' });
   if (expectedCount === undefined) {
