@@ -1,0 +1,13 @@
+
+# Playwright
+node_modules/
+.DS_Store
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/playwright-report/
+/test-results/
+/junit.xml
+/tests-list.txt
+.env
+.env.*
