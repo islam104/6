@@ -128,6 +128,8 @@ test('T04: отказ с адресом из пробелов сохраняет
 
 test('T05: пустой адрес отклоняется, исправленный адрес позволяет оформить заказ', async ({ page }) => {
   await prepareDiscountedCart(page);
+  const before = await orderIds(page);
+  await page.getByRole('link', { name: 'Корзина' }).click();
   await failWithBlankAddress(page);
   await expect(page.getByRole('heading', { name: 'Термокружка' })).toBeVisible();
   await expect(page.getByRole('spinbutton', { name: 'Количество: Кабель' })).toHaveValue('2');
@@ -136,12 +138,12 @@ test('T05: пустой адрес отклоняется, исправленн�
   await page.getByRole('textbox', { name: 'Адрес доставки' }).fill('Москва, улица Тестовая, дом 1, квартира 1');
   await page.getByRole('button', { name: 'Оформить заказ' }).click();
 
-  await expect(page.getByRole('link', { name: 'Мои заказы' })).toBeVisible();
-  await page.getByRole('link', { name: 'Мои заказы' }).click();
-  await expect(page.getByRole('heading', { name: 'Мои заказы' })).toBeVisible();
-  const createdOrder = page.locator('a[href^="/orders/"]').first();
-  await expect(createdOrder).toBeVisible();
-  await createdOrder.click();
+  await expect(page.getByText('Заказ оформлен. Спасибо за покупку!')).toBeVisible();
+  const after = await orderIds(page, before.length + 1);
+  expect(after).toHaveLength(before.length + 1);
+  const newOrderHref = after.find((href) => !before.includes(href));
+  expect(newOrderHref).toBeTruthy();
+  await page.goto(new URL(newOrderHref!, 'https://testing.mtuci.tech').toString());
   await expect(page.getByText('Москва, улица Тестовая, дом 1, квартира 1')).toBeVisible();
 });
 
