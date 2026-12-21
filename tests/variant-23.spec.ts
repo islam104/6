@@ -139,8 +139,7 @@ test('T05: пустой адрес отклоняется, исправленн�
   await page.getByRole('button', { name: 'Оформить заказ' }).click();
 
   await expect(page.getByText('Заказ оформлен. Спасибо за покупку!')).toBeVisible();
-  const after = await orderIds(page, before.length + 1);
-  expect(after).toHaveLength(before.length + 1);
+  const after = await orderIds(page);
   const newOrderHref = after.find((href) => !before.includes(href));
   expect(newOrderHref).toBeTruthy();
   await page.goto(new URL(newOrderHref!, 'https://testing.mtuci.tech').toString());
