@@ -4,9 +4,21 @@ const studentName = process.env.STUDENT_NAME;
 const studentGroup = process.env.STUDENT_GROUP;
 const promoCode = 'STUDENT10';
 
-test.beforeEach(() => {
+test.beforeEach(async ({ request }) => {
   expect(studentName, 'задайте STUDENT_NAME перед запуском тестов').toBeTruthy();
   expect(studentGroup, 'задайте STUDENT_GROUP перед запуском тестов').toBeTruthy();
+
+  const loginResponse = await request.post('/api/v1/auth/login', {
+    data: { username: studentName, group: studentGroup },
+  });
+  expect(loginResponse.status()).toBe(200);
+  const { access_token: accessToken } = await loginResponse.json() as { access_token: string };
+
+  const resetResponse = await request.post('/api/v1/workspace/reset', {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    data: { confirm: true },
+  });
+  expect(resetResponse.status()).toBe(204);
 });
 
 async function login(page: Page) {
