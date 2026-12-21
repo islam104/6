@@ -106,7 +106,7 @@ test('T02: поиск термокружки и восстановление п�
   await search.fill('круж');
   await search.press('Enter');
   await expect(page.getByText(/термокруж/i)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Учебная ошибка' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Термокружка' })).toBeVisible();
   await expect(initialProducts).toHaveCount(1);
 
   await search.clear();
